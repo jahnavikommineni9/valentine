@@ -1,0 +1,153 @@
+body {
+    margin: 0;
+    background: radial-gradient(circle, #1a0005 0%, #000 100%);
+    color: white;
+    font-family: 'Arial Black', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    touch-action: none;
+}
+
+/* Grid background */
+.grid-background {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255,77,109,0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,77,109,0.15) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+}
+
+/* Canvas */
+#drawing-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    cursor: crosshair;
+}
+
+/* Card */
+.card {
+    background: rgba(10,10,10,0.95);
+    border: 3px solid #ff4d6d;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255,77,109,0.5);
+    width: 420px;
+    text-align: center;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+/* Popup */
+#custom-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 80%;
+    background: #1a0005;
+    border: 2px solid #00f2ff;
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 20;
+    box-shadow: 0 0 50px #00f2ff;
+    transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275);
+}
+
+#custom-popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Glitch text */
+.glitch {
+    font-size: 2rem;
+    text-transform: uppercase;
+    text-shadow:
+        0.05em 0 #00fffc,
+        -0.03em -0.04em #fc00ff,
+        0.025em 0.04em #fffc00;
+    animation: glitch 0.7s infinite;
+}
+
+@keyframes glitch {
+    50% {
+        text-shadow:
+            0.05em 0.05em #00fffc,
+            -0.05em 0 #fc00ff,
+            0 -0.05em #fffc00;
+    }
+}
+
+.hidden { display: none; }
+
+/* Progress */
+#progress-container {
+    height: 10px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0;
+    background: #ff4d6d;
+    transition: width 0.3s;
+}
+
+#progress-text {
+    font-size: 0.8rem;
+    color: #ff758f;
+    margin-bottom: 5px;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff758f;
+    transform: scale(1.03);
+}
+
+.no-btn {
+    background: #333;
+    width: auto;
+    padding: 10px 30px;
+}
+
+.popup-btn {
+    background: #00f2ff;
+    color: #000;
+}
+
+.clear-btn {
+    background: #333;
+}
+
+/* Hint */
+.clear-hint {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    font-size: 0.7rem;
+    color: rgba(255,77,109,0.5);
+    z-index: 5;
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 100 Question Quest - Drawable Edition</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grid-background"></div>
+    <canvas id="drawing-canvas"></canvas>
+    <div class="clear-hint">Draw anywhere on the background!</div>
+
+    <div class="card">
+        <div id="custom-popup">
+            <h3 style="color:#00f2ff;margin-top:0;">ACCESS DENIED</h3>
+            <p>DOMAIN EXPANSION:<br>UNLIMITED NO!</p>
+            <button class="btn popup-btn" onclick="closePopup()">I UNDERSTAND</button>
+        </div>
+
+        <div id="page-welcome">
+            <h1 class="glitch">Mikey's Quest</h1>
+            <p>Prove your resolve across 100 questions.<br>Draw your spirit on the wall!</p>
+            <button class="btn" onclick="startQuestions()">Initiate Challenge</button>
+        </div>
+
+        <div id="page-questions" class="hidden">
+            <div id="progress-text">Question 1 of 100</div>
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <h2 id="q-text">Loading...</h2>
+            <div id="options"></div>
+        </div>
+
+        <div id="page-final" class="hidden">
+            <h1 class="glitch">FINAL BOSS</h1>
+            <p>Will you join my Toman and be my Valentine?</p>
+            <button class="btn" onclick="sayYes()">YES! ❤️</button>
+            <button class="btn no-btn" onclick="sayNo()">No</button>
+        </div>
+
+        <div id="page-success" class="hidden">
+            <h1 class="glitch">VICTORY!</h1>
+            <p>You survived the quest! Let's conquer the world together.</p>
+            <button class="btn clear-btn" onclick="clearCanvas()">Clear Your Art</button>
+        </div>
+    </div>
+
+    <!-- JS LINK -->
+    <script src="script.js"></script>
+</body>
+</html>
